@@ -1,0 +1,19 @@
+{
+    "name": "Platform1.Editor",
+    "rootNamespace": "Platform1.Editor",
+    "references": [
+        "GUID:6052776755d04624ab9c7c8be8288e93",
+        "Platform1.Runtime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
