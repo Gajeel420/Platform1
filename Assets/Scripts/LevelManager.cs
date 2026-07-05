@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 namespace Platform1
 {
 	/// <summary>
-	/// Manages level state, enemy tracking, player respawning, and weapon drops.
+	/// Manages level state, enemy tracking, player respawning, weapon drops, and level progression.
 	/// </summary>
 	public class LevelManager : MonoBehaviour
 	{
@@ -22,11 +22,17 @@ namespace Platform1
 		[SerializeField] private bool dropProceduralWeapons = true;
 		[SerializeField] private float weaponDropChance = 0.25f;
 
+		[Header("Level Progression")]
+		[SerializeField] private int currentLevelNumber = 1;
+		[SerializeField] private bool autoAdvanceToNextLevel = true;
+
 		private PlayerController player;
+		private float levelCompleteTimer = 0f;
 
 		public int TotalEnemies => totalEnemies;
 		public int EnemiesKilled => enemiesKilled;
 		public bool AllEnemiesDead => enemiesKilled >= totalEnemies;
+		public int CurrentLevelNumber { get => currentLevelNumber; set => currentLevelNumber = value; }
 
 		private void Awake()
 		{
@@ -53,6 +59,18 @@ namespace Platform1
 			RespawnPlayer();
 		}
 
+		private void Update()
+		{
+			if (levelCompleteTimer > 0f)
+			{
+				levelCompleteTimer -= Time.deltaTime;
+				if (levelCompleteTimer <= 0f)
+				{
+					AdvanceToNextLevel();
+				}
+			}
+		}
+
 		public void RespawnPlayer()
 		{
 			if (player == null) return;
@@ -73,7 +91,25 @@ namespace Platform1
 
 			if (AllEnemiesDead)
 			{
-				Debug.Log("[LevelManager] All enemies defeated! Level complete.");
+				Debug.Log($"[LevelManager] Level {currentLevelNumber} complete! All enemies defeated.");
+				if (autoAdvanceToNextLevel)
+				{
+					levelCompleteTimer = 3f;
+				}
+			}
+		}
+
+		public void AdvanceToNextLevel()
+		{
+			int nextSceneIndex = SceneManager.GetActiveScene().buildIndex + 1;
+			if (nextSceneIndex < SceneManager.sceneCountInBuildSettings)
+			{
+				Debug.Log($"[LevelManager] Advancing to level {currentLevelNumber + 1}");
+				SceneManager.LoadScene(nextSceneIndex);
+			}
+			else
+			{
+				Debug.Log("[LevelManager] No more levels! Game complete!");
 			}
 		}
 

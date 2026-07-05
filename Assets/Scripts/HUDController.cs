@@ -74,10 +74,10 @@ namespace Platform1
 				}
 			}
 
-			// Enemy counter
+			// Enemy counter + level number
 			if (enemyCounterText != null && LevelManager.Instance != null)
 			{
-				enemyCounterText.text = $"ENEMIES: {LevelManager.Instance.EnemiesKilled}/{LevelManager.Instance.TotalEnemies}";
+				enemyCounterText.text = $"LEVEL {LevelManager.Instance.CurrentLevelNumber} | ENEMIES: {LevelManager.Instance.EnemiesKilled}/{LevelManager.Instance.TotalEnemies}";
 			}
 		}
 
