@@ -67,3 +67,4 @@ Thumbs.db
 # Externally added by Cline
 .clinerules
 unity_import.log
+unity_build.log
